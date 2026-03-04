@@ -1,320 +1,242 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hydras Tournament</title>
-
 <style>
-
-/* ===== ANIMATED BACKGROUND ===== */
 body{
-    margin:0;
-    font-family:Segoe UI, sans-serif;
-    background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#000000);
-    background-size:400% 400%;
-    animation:gradientMove 12s ease infinite;
+    background: linear-gradient(135deg,#0f0f0f,#1a0033);
     color:white;
+    font-family:Arial, sans-serif;
     text-align:center;
 }
-
-@keyframes gradientMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
-
-/* ===== TITLE ===== */
 h1{
-    font-size:52px;
-    margin-top:30px;
-    background:linear-gradient(90deg,#00f2ff,#ff00cc,#00ff99);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    text-shadow:0 0 25px rgba(0,255,255,0.6);
-    animation:fadeIn 1.5s ease;
+    color:#00ffff;
+    text-shadow:0 0 15px #00ffff;
 }
-
-.countdown{
-    font-size:22px;
-    color:#ff4655;
-    margin-bottom:20px;
-}
-
-/* ===== CARD ===== */
-.section{
-    padding:40px 20px;
-}
-
-.card{
-    background:rgba(0,0,0,0.7);
-    backdrop-filter:blur(10px);
-    border:1px solid #00f2ff;
-    border-radius:18px;
-    padding:25px;
+.container{
     margin:20px auto;
-    max-width:1000px;
-    box-shadow:0 0 30px #00f2ff44;
-    animation:slideUp 1s ease;
-    transition:0.3s;
+    width:85%;
+    padding:20px;
+    background:#111;
+    border-radius:15px;
+    box-shadow:0 0 25px #00ffff33;
 }
-
-.card:hover{
-    transform:scale(1.02);
-    box-shadow:0 0 40px #ff00cc;
-}
-
-/* ===== COLORFUL SELECT ===== */
-select{
-    padding:8px;
-    border-radius:8px;
-    margin:8px;
-    font-weight:bold;
-    border:none;
-    color:white;
-    background:linear-gradient(90deg,#ff4655,#00f2ff,#00ff99);
-    background-size:200%;
-    transition:0.4s;
-}
-
-select:hover{
-    background-position:right;
-    transform:scale(1.05);
-}
-
-select:focus{
-    outline:none;
-    box-shadow:0 0 15px #00ff99;
-}
-
-/* ===== BUTTON ===== */
-button{
-    background:linear-gradient(90deg,#ff4655,#ff00cc);
-    color:white;
-    border:none;
-    padding:10px 20px;
-    border-radius:8px;
-    cursor:pointer;
+select, button{
+    padding:10px;
     margin:10px;
+    border-radius:10px;
+    border:none;
     font-weight:bold;
+    cursor:pointer;
     transition:0.3s;
 }
-
-button:hover{
-    transform:scale(1.1);
-    background:linear-gradient(90deg,#00f2ff,#00ff99);
+select{
+    background: linear-gradient(90deg,#ff4655,#00f2ff,#00ff99);
     color:black;
 }
-
-/* ===== DISCORD ===== */
-.discord-btn{
-    display:inline-block;
-    margin-top:15px;
-    padding:12px 22px;
-    background:#5865F2;
-    color:white;
+select:focus{
+    background: linear-gradient(90deg,#00ff99,#00f2ff,#ff00cc);
+    color:black;
+}
+button{
+    background:#00ffff;
+}
+button:hover{
+    background:#00cccc;
+}
+.fixture{
+    margin:15px 0;
+    padding:10px;
+    border:1px solid #00ffff;
     border-radius:10px;
-    text-decoration:none;
-    font-weight:bold;
-    transition:0.3s;
 }
-
-.discord-btn:hover{
-    background:#00f2ff;
-    transform:scale(1.1);
-}
-
-/* ===== WINNER ===== */
 .winner{
-    font-size:30px;
-    margin-top:20px;
-    background:linear-gradient(90deg,#00ff99,#00f2ff);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    animation:glow 1s infinite alternate;
+    font-size:22px;
+    margin-top:10px;
+    color:#00ff99;
 }
-
-@keyframes glow{
-    from{filter:drop-shadow(0 0 5px #00ff99);}
-    to{filter:drop-shadow(0 0 20px #00f2ff);}
+.tie{
+    color:red;
+    font-size:18px;
 }
-
-@keyframes fadeIn{
-    from{opacity:0;}
-    to{opacity:1;}
-}
-
-@keyframes slideUp{
-    from{transform:translateY(40px);opacity:0;}
-    to{transform:translateY(0);opacity:1;}
-}
-
 </style>
 </head>
 <body>
 
 <h1>🐉 HYDRAS TOURNAMENT 🐉</h1>
-<div class="countdown" id="countdown"></div>
+<div class="container">
 
-<a class="discord-btn" href="https://discord.gg/Jd5ub2GV?event=1471881415598670070" target="_blank">
-🎮 Join Official Discord
-</a>
+<h2>GROUP 1</h2>
+<div class="fixture">DilSinJLD vs Zeptron<br>
+<select id="g1m1" required>
+<option value="" disabled selected>Pick Winner</option>
+<option>DilSinJLD</option>
+<option>Zeptron</option>
+</select></div>
+<div class="fixture">DilSinJLD vs Ayaan<br>
+<select id="g1m2" required>
+<option value="" disabled selected>Pick Winner</option>
+<option>DilSinJLD</option>
+<option>Ayaan</option>
+</select></div>
+<div class="fixture">Zeptron vs Ayaan<br>
+<select id="g1m3" required>
+<option value="" disabled selected>Pick Winner</option>
+<option>Zeptron</option>
+<option>Ayaan</option>
+</select></div>
+<h3 id="scoreG1"></h3>
+<div id="deathG1" class="tie"></div>
 
-<div class="section">
-<div class="card">
-<h2>🎮 Group Stage - Select Winners</h2>
-<div id="groupMatches"></div>
-<button onclick="calculateGroups()">Calculate Standings</button>
-<div id="groupResults"></div>
-</div>
-</div>
+<h2>GROUP 2</h2>
+<div class="fixture">Adhiraj vs Shubham<br>
+<select id="g2m1" required>
+<option value="" disabled selected>Pick Winner</option>
+<option>Adhiraj</option>
+<option>Shubham</option>
+</select></div>
+<div class="fixture">Adhiraj vs Dhairya<br>
+<select id="g2m2" required>
+<option value="" disabled selected>Pick Winner</option>
+<option>Adhiraj</option>
+<option>Dhairya</option>
+</select></div>
+<div class="fixture">Shubham vs Dhairya<br>
+<select id="g2m3" required>
+<option value="" disabled selected>Pick Winner</option>
+<option>Shubham</option>
+<option>Dhairya</option>
+</select></div>
+<h3 id="scoreG2"></h3>
+<div id="deathG2" class="tie"></div>
 
-<div class="section">
-<div class="card">
-<h2>🏆 Knockout Stage</h2>
-<div id="semis"></div>
-<div id="finalSection"></div>
+<button onclick="calculateGroups()">Calculate Group Results</button>
+
+<div id="semiFinals"></div>
+<div id="finalMatch"></div>
 <div id="champion"></div>
-</div>
+
 </div>
 
+<audio id="winSound" src="win.mp3"></audio>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script>
-
-const groupA = ["Zeptron","DilSinJLD","Ayaan"];
-const groupB = ["Adhiraj","Shubham","Dhairya"];
-let groupData = {};
-
-function createMatches(groupName, players){
-    let html = `<h3>Group ${groupName}</h3>`;
-    for(let i=0;i<players.length;i++){
-        for(let j=i+1;j<players.length;j++){
-            html += `
-            <div>
-            ${players[i]} vs ${players[j]}
-            <select id="${groupName}_${i}_${j}">
-                <option value="">Select Winner</option>
-                <option>${players[i]}</option>
-                <option>${players[j]}</option>
-            </select>
-            </div>`;
-        }
-    }
-    return html;
-}
-
-document.getElementById("groupMatches").innerHTML =
-    createMatches("A",groupA) +
-    createMatches("B",groupB);
+let group1 = ["DilSinJLD","Zeptron","Ayaan"];
+let group2 = ["Adhiraj","Shubham","Dhairya"];
+let points = {};
+[...group1,...group2].forEach(p=>points[p]=0);
 
 function calculateGroups(){
+    let selects = ["g1m1","g1m2","g1m3","g2m1","g2m2","g2m3"];
+    for(let s of selects){
+        let val = document.getElementById(s).value;
+        if(!val){ alert("Please select winners for all matches!"); return;}
+        points[val]+=1;
+    }
 
-    let pointsA = {};
-    let pointsB = {};
+    document.getElementById("scoreG1").innerText = "Points: "+group1.map(p=>p+":"+points[p]).join(" | ");
+    document.getElementById("scoreG2").innerText = "Points: "+group2.map(p=>p+":"+points[p]).join(" | ");
 
-    groupA.forEach(p=>pointsA[p]=0);
-    groupB.forEach(p=>pointsB[p]=0);
-
-    for(let i=0;i<groupA.length;i++){
-        for(let j=i+1;j<groupA.length;j++){
-            let val = document.getElementById(`A_${i}_${j}`).value;
-            if(val) pointsA[val]++;
+    function tieBreaker(group, id){
+        let sorted = [...group].sort((a,b)=>points[b]-points[a]);
+        if(points[group[0]]===points[group[1]] && points[group[1]]===points[group[2]]){
+            let options = [...group];
+            document.getElementById(id).innerHTML =
+                `3-way tie detected! Pick 2 winners for deathmatch: <br>
+                 <select id="${id}_select1">
+                    <option value="">Select Winner 1</option>
+                    <option>${options[0]}</option>
+                    <option>${options[1]}</option>
+                    <option>${options[2]}</option>
+                 </select>
+                 <select id="${id}_select2">
+                    <option value="">Select Winner 2</option>
+                    <option>${options[0]}</option>
+                    <option>${options[1]}</option>
+                    <option>${options[2]}</option>
+                 </select>`;
+            return false;
+        } else if(points[sorted[0]]===points[sorted[1]]){
+            let options = sorted.slice(0,2);
+            document.getElementById(id).innerHTML =
+                `Tie detected between ${options[0]} and ${options[1]}! Pick winner for deathmatch: 
+                 <select id="${id}_select">
+                    <option value="">Select Winner</option>
+                    <option>${options[0]}</option>
+                    <option>${options[1]}</option>
+                 </select>`;
+            return false;
+        } else {
+            document.getElementById(id).innerHTML = "";
+            return true;
         }
     }
 
-    for(let i=0;i<groupB.length;i++){
-        for(let j=i+1;j<groupB.length;j++){
-            let val = document.getElementById(`B_${i}_${j}`).value;
-            if(val) pointsB[val]++;
-        }
+    let g1ok = tieBreaker(group1,"deathG1");
+    let g2ok = tieBreaker(group2,"deathG2");
+
+    if(g1ok && g2ok){
+        generateSemis();
+    } else {
+        alert("Resolve tie(s) before generating semi-finals!");
     }
-
-    let sortedA = Object.entries(pointsA).sort((a,b)=>b[1]-a[1]);
-    let sortedB = Object.entries(pointsB).sort((a,b)=>b[1]-a[1]);
-
-    groupData = {
-        A1: sortedA[0][0],
-        A2: sortedA[1][0],
-        B1: sortedB[0][0],
-        B2: sortedB[1][0]
-    };
-
-    document.getElementById("groupResults").innerHTML =
-        `<p>Group A Top 2: ${groupData.A1}, ${groupData.A2}</p>
-         <p>Group B Top 2: ${groupData.B1}, ${groupData.B2}</p>`;
-
-    generateSemis();
 }
+
+document.addEventListener('change', function(e){
+    if(e.target && e.target.id.includes("_select")){
+        let groupId = e.target.id.split("_")[0];
+        let select1 = document.getElementById(groupId+"_select1");
+        let select2 = document.getElementById(groupId+"_select2");
+        let select = document.getElementById(groupId+"_select");
+
+        if(select1 && select2 && select1.value && select2.value){
+            groupId=="deathG1"?group=group1:group=group2;
+            group.forEach(p=>points[p]=0);
+            points[select1.value]=1;
+            points[select2.value]=1;
+            document.getElementById(groupId).innerHTML="";
+            generateSemis();
+        } else if(select && select.value){
+            groupId=="deathG1"?group=group1:group=group2;
+            group.forEach(p=>points[p]=0);
+            points[select.value]=1;
+            document.getElementById(groupId).innerHTML="";
+            generateSemis();
+        }
+    }
+});
 
 function generateSemis(){
-    document.getElementById("semis").innerHTML = `
-    SF1: ${groupData.A1} vs ${groupData.B2}
-    <select id="sf1">
-        <option value="">Select Winner</option>
-        <option>${groupData.A1}</option>
-        <option>${groupData.B2}</option>
-    </select>
-    <br><br>
-    SF2: ${groupData.B1} vs ${groupData.A2}
-    <select id="sf2">
-        <option value="">Select Winner</option>
-        <option>${groupData.B1}</option>
-        <option>${groupData.A2}</option>
-    </select>
-    <br><br>
-    <button onclick="generateFinal()">Generate Final</button>
-    `;
+    let g1sorted = [...group1].sort((a,b)=>points[b]-points[a]);
+    let g2sorted = [...group2].sort((a,b)=>points[b]-points[a]);
+
+    let semiHtml = "<div class='fixture'><h2>SEMI FINALS</h2>"+
+    g1sorted[0]+" (1st Group1) vs "+g2sorted[1]+" (2nd Group2)<br><select id='sf1'><option value=''>Winner</option><option>"+g1sorted[0]+"</option><option>"+g2sorted[1]+"</option></select></div>"+
+    "<div class='fixture'>"+g2sorted[0]+" (1st Group2) vs "+g1sorted[1]+" (2nd Group1)<br><select id='sf2'><option value=''>Winner</option><option>"+g2sorted[0]+"</option><option>"+g1sorted[1]+"</option></select></div>"+
+    "<button onclick='showFinal()'>Decide Finalists</button>";
+    document.getElementById("semiFinals").innerHTML = semiHtml;
 }
 
-function generateFinal(){
+function showFinal(){
     let sf1 = document.getElementById("sf1").value;
     let sf2 = document.getElementById("sf2").value;
-    if(!sf1 || !sf2){ alert("Select semifinal winners!"); return; }
-
-    document.getElementById("finalSection").innerHTML = `
-    <h3>Grand Final</h3>
-    ${sf1} vs ${sf2}
-    <select id="finalWinner">
-        <option value="">Select Champion</option>
-        <option>${sf1}</option>
-        <option>${sf2}</option>
-    </select>
-    <br><br>
-    <button onclick="declareChampion()">Declare Champion</button>
-    `;
+    if(!sf1 || !sf2){ alert("Select semi-final winners"); return;}
+    let finalHtml = "<div class='fixture'><h2>FINAL</h2>"+
+    sf1+" vs "+sf2+"<br><select id='finalWinner'><option value=''>Champion</option><option>"+sf1+"</option><option>"+sf2+"</option></select>"+
+    "<br><button onclick='declareChampion()'>Declare Champion</button></div>";
+    document.getElementById("finalMatch").innerHTML = finalHtml;
 }
 
 function declareChampion(){
     let champ = document.getElementById("finalWinner").value;
-    if(!champ){ alert("Select final winner!"); return; }
-    document.getElementById("champion").innerHTML =
-        `<div class="winner">🏆 ${champ} IS THE HYDRAS CHAMPION!
-            He didnt text She didnt text Ego Won DilSinJLD lost 
-            
-            
-            🏆
-             </div>`;
-             
+    if(!champ){ alert("Select champion"); return;}
+    let winAudio = document.getElementById("winSound");
+    winAudio.volume = 0.2; // reduced volume
+    winAudio.play();
+    let extraText = (champ==="DilSinJLD") ? "<br>he didnt texted she didnt texted ego won zeptron lost" : "<br>he didnt texted she didnt texted ego won dilsinjld lost";
+    document.getElementById("champion").innerHTML = "<h2 style='color:#00ff99'>🏆 "+champ+" IS THE HYDRAS CHAMPION 🏆</h2>"+extraText;
+    confetti({particleCount:250, spread:140, origin:{y:0.6}});
 }
- 
-const tournamentDate = new Date("March 8, 2026 19:00:00").getTime();
-
-setInterval(function(){
-    const now = new Date().getTime();
-    const distance = tournamentDate - now;
-    const days = Math.floor(distance/(1000*60*60*24));
-    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
-    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
-    const seconds = Math.floor((distance%(1000*60))/1000);
-
-    document.getElementById("countdown").innerHTML =
-        `Starts In: ${days}d ${hours}h ${minutes}m ${seconds}s`;
-
-    if(distance < 0){
-        document.getElementById("countdown").innerHTML="🔥 TOURNAMENT LIVE!";
-    }
-},1000);
-
 </script>
-
 </body>
 </html>
