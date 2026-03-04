@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydras Tournament</title>
+
+<style>
+
+/* ===== ANIMATED BACKGROUND ===== */
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#000000);
+    background-size:400% 400%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+    text-align:center;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ===== TITLE ===== */
+h1{
+    font-size:52px;
+    margin-top:30px;
+    background:linear-gradient(90deg,#00f2ff,#ff00cc,#00ff99);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 25px rgba(0,255,255,0.6);
+    animation:fadeIn 1.5s ease;
+}
+
+.countdown{
+    font-size:22px;
+    color:#ff4655;
+    margin-bottom:20px;
+}
+
+/* ===== CARD ===== */
+.section{
+    padding:40px 20px;
+}
+
+.card{
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    border:1px solid #00f2ff;
+    border-radius:18px;
+    padding:25px;
+    margin:20px auto;
+    max-width:1000px;
+    box-shadow:0 0 30px #00f2ff44;
+    animation:slideUp 1s ease;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 40px #ff00cc;
+}
+
+/* ===== COLORFUL SELECT ===== */
+select{
+    padding:8px;
+    border-radius:8px;
+    margin:8px;
+    font-weight:bold;
+    border:none;
+    color:white;
+    background:linear-gradient(90deg,#ff4655,#00f2ff,#00ff99);
+    background-size:200%;
+    transition:0.4s;
+}
+
+select:hover{
+    background-position:right;
+    transform:scale(1.05);
+}
+
+select:focus{
+    outline:none;
+    box-shadow:0 0 15px #00ff99;
+}
+
+/* ===== BUTTON ===== */
+button{
+    background:linear-gradient(90deg,#ff4655,#ff00cc);
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    margin:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:linear-gradient(90deg,#00f2ff,#00ff99);
+    color:black;
+}
+
+/* ===== DISCORD ===== */
+.discord-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 22px;
+    background:#5865F2;
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.discord-btn:hover{
+    background:#00f2ff;
+    transform:scale(1.1);
+}
+
+/* ===== WINNER ===== */
+.winner{
+    font-size:30px;
+    margin-top:20px;
+    background:linear-gradient(90deg,#00ff99,#00f2ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+    from{filter:drop-shadow(0 0 5px #00ff99);}
+    to{filter:drop-shadow(0 0 20px #00f2ff);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes slideUp{
+    from{transform:translateY(40px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+</style>
+</head>
+<body>
+
+<h1>🐉 HYDRAS TOURNAMENT 🐉</h1>
+<div class="countdown" id="countdown"></div>
+
+<a class="discord-btn" href="https://discord.gg/Jd5ub2GV?event=1471881415598670070" target="_blank">
+🎮 Join Official Discord
+</a>
+
+<div class="section">
+<div class="card">
+<h2>🎮 Group Stage - Select Winners</h2>
+<div id="groupMatches"></div>
+<button onclick="calculateGroups()">Calculate Standings</button>
+<div id="groupResults"></div>
+</div>
+</div>
+
+<div class="section">
+<div class="card">
+<h2>🏆 Knockout Stage</h2>
+<div id="semis"></div>
+<div id="finalSection"></div>
+<div id="champion"></div>
+</div>
+</div>
+
+<script>
+
+const groupA = ["Zeptron","DilSinJLD","Ayaan"];
+const groupB = ["Adhiraj","Shubham","Dhairya"];
+let groupData = {};
+
+function createMatches(groupName, players){
+    let html = `<h3>Group ${groupName}</h3>`;
+    for(let i=0;i<players.length;i++){
+        for(let j=i+1;j<players.length;j++){
+            html += `
+            <div>
+            ${players[i]} vs ${players[j]}
+            <select id="${groupName}_${i}_${j}">
+                <option value="">Select Winner</option>
+                <option>${players[i]}</option>
+                <option>${players[j]}</option>
+            </select>
+            </div>`;
+        }
+    }
+    return html;
+}
+
+document.getElementById("groupMatches").innerHTML =
+    createMatches("A",groupA) +
+    createMatches("B",groupB);
+
+function calculateGroups(){
+
+    let pointsA = {};
+    let pointsB = {};
+
+    groupA.forEach(p=>pointsA[p]=0);
+    groupB.forEach(p=>pointsB[p]=0);
+
+    for(let i=0;i<groupA.length;i++){
+        for(let j=i+1;j<groupA.length;j++){
+            let val = document.getElementById(`A_${i}_${j}`).value;
+            if(val) pointsA[val]++;
+        }
+    }
+
+    for(let i=0;i<groupB.length;i++){
+        for(let j=i+1;j<groupB.length;j++){
+            let val = document.getElementById(`B_${i}_${j}`).value;
+            if(val) pointsB[val]++;
+        }
+    }
+
+    let sortedA = Object.entries(pointsA).sort((a,b)=>b[1]-a[1]);
+    let sortedB = Object.entries(pointsB).sort((a,b)=>b[1]-a[1]);
+
+    groupData = {
+        A1: sortedA[0][0],
+        A2: sortedA[1][0],
+        B1: sortedB[0][0],
+        B2: sortedB[1][0]
+    };
+
+    document.getElementById("groupResults").innerHTML =
+        `<p>Group A Top 2: ${groupData.A1}, ${groupData.A2}</p>
+         <p>Group B Top 2: ${groupData.B1}, ${groupData.B2}</p>`;
+
+    generateSemis();
+}
+
+function generateSemis(){
+    document.getElementById("semis").innerHTML = `
+    SF1: ${groupData.A1} vs ${groupData.B2}
+    <select id="sf1">
+        <option value="">Select Winner</option>
+        <option>${groupData.A1}</option>
+        <option>${groupData.B2}</option>
+    </select>
+    <br><br>
+    SF2: ${groupData.B1} vs ${groupData.A2}
+    <select id="sf2">
+        <option value="">Select Winner</option>
+        <option>${groupData.B1}</option>
+        <option>${groupData.A2}</option>
+    </select>
+    <br><br>
+    <button onclick="generateFinal()">Generate Final</button>
+    `;
+}
+
+function generateFinal(){
+    let sf1 = document.getElementById("sf1").value;
+    let sf2 = document.getElementById("sf2").value;
+    if(!sf1 || !sf2){ alert("Select semifinal winners!"); return; }
+
+    document.getElementById("finalSection").innerHTML = `
+    <h3>Grand Final</h3>
+    ${sf1} vs ${sf2}
+    <select id="finalWinner">
+        <option value="">Select Champion</option>
+        <option>${sf1}</option>
+        <option>${sf2}</option>
+    </select>
+    <br><br>
+    <button onclick="declareChampion()">Declare Champion</button>
+    `;
+}
+
+function declareChampion(){
+    let champ = document.getElementById("finalWinner").value;
+    if(!champ){ alert("Select final winner!"); return; }
+    document.getElementById("champion").innerHTML =
+        `<div class="winner">🏆 ${champ} IS THE HYDRAS CHAMPION!
+            He didnt text She didnt text Ego Won DilSinJLD lost 
+            
+            
+            🏆
+             </div>`;
+             
+}
+ 
+const tournamentDate = new Date("March 8, 2026 19:00:00").getTime();
+
+setInterval(function(){
+    const now = new Date().getTime();
+    const distance = tournamentDate - now;
+    const days = Math.floor(distance/(1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+        `Starts In: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+    if(distance < 0){
+        document.getElementById("countdown").innerHTML="🔥 TOURNAMENT LIVE!";
+    }
+},1000);
+
+</script>
+
+</body>
+</html>
